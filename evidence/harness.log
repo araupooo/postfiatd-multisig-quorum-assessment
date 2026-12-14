@@ -1,0 +1,17 @@
+case=quorum-met weight=3 quorum=3 result=ACCEPT quorum-met
+case=below-quorum weight=1 quorum=3 result=REJECT below-quorum
+case=duplicate-signer weight=2 quorum=3 result=REJECT below-quorum
+case=regular-key result=ACCEPT regular-key
+case=master-disabled result=REJECT master-disabled
+case=unreachable-quorum result=REJECT quorum-unreachable
+case=shrunk-manifest missing=['report.md'] result=ABORT before-regeneration
+case=manifest-tamper recorded=63fad691fa84485477879072745c4b36106ad2d80659a386b11984a1cbed4c10 actual=0c30278ebb916a330468139bda4b1bdf1aeff35a7e12876e6c2131e9739fbda3 result=ABORT before-regeneration
+result case=below-quorum final=REJECT below-quorum expected=REJECT below-quorum
+result case=duplicate final=REJECT below-quorum expected=REJECT below-quorum
+result case=manifest-tamper final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=master-disabled final=REJECT master-disabled expected=REJECT master-disabled
+result case=quorum-met final=ACCEPT quorum-met expected=ACCEPT quorum-met
+result case=regular-key final=ACCEPT regular-key expected=ACCEPT regular-key
+result case=shrunk-manifest final=ABORT before-regeneration expected=ABORT before-regeneration
+result case=unreachable-quorum final=REJECT quorum-unreachable expected=REJECT quorum-unreachable
+harness=PASS
